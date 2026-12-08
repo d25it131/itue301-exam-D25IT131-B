@@ -4,6 +4,9 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const requestLogger = require('./middleware/requestLogger');
+const authRoutes = require('./routes/authRoutes');
+const doctorRoutes = require('./routes/doctorRoutes');
+const appointmentRoutes = require('./routes/appointmentRoutes');
 const {
   notFoundHandler,
   globalErrorHandler,
@@ -26,6 +29,11 @@ app.get('/api/v1/health', (req, res) => {
     database: 'medislot',
   });
 });
+
+// API v1 routes
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/doctors', doctorRoutes);
+app.use('/api/v1/appointments', appointmentRoutes);
 
 // Error handling middleware
 app.use(notFoundHandler);

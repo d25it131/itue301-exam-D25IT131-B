@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const Doctor = require('../models/Doctor');
 const { Appointment } = require('../models/Appointment');
 const SlotReservation = require('../models/SlotReservation');
+const appointmentEvents = require('../events/appointmentEvents');
 
 const ALLOWED_TRANSITIONS = {
   booked: 'checked-in',
@@ -98,6 +99,14 @@ const createAppointment = async (req, res, next) => {
     });
 
     await appointment.populate('doctorId', 'name specialization');
+
+    // Emit asynchronous booking event without blocking HTTP 201 response
+    appointmentEvents.emit('appointment-booked', {
+      appointmentNo: appointment.appointmentNo,
+      doctorName: doctor.name,
+      date: appointment.date.toISOString().slice(0, 10),
+      timeSlot: appointment.timeSlot,
+    });
 
     return res.status(201).json({
       success: true,

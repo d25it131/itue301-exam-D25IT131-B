@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const requestLogger = require('./middleware/requestLogger');
+const { registerReminderListener } = require('./listeners/reminderListener');
 const authRoutes = require('./routes/authRoutes');
 const doctorRoutes = require('./routes/doctorRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
@@ -16,8 +17,11 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 
+// Register event listeners exactly once on startup
+registerReminderListener();
+
 // Global middleware
-app.use(cors());
+app.use(cors({ exposedHeaders: ['X-Cache'] }));
 app.use(express.json());
 app.use(requestLogger);
 

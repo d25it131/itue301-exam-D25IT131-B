@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './routes/ProtectedRoute';
@@ -7,14 +8,7 @@ import RegisterPage from './pages/RegisterPage';
 import BookAppointmentPage from './pages/BookAppointmentPage';
 import MyAppointmentsPage from './pages/MyAppointmentsPage';
 
-function MilestonePlaceholder({ title, description }) {
-  return (
-    <section className="card">
-      <h2>{title}</h2>
-      <p className="subtitle">{description}</p>
-    </section>
-  );
-}
+const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
 
 function App() {
   return (
@@ -49,10 +43,15 @@ function App() {
                 path="/doctor"
                 element={
                   <ProtectedRoute allowedRoles={['doctor']}>
-                    <MilestonePlaceholder
-                      title="Doctor Panel"
-                      description="Doctor-only protected route verified. Lazy-loaded DoctorPanel will be integrated after Milestone 6."
-                    />
+                    <Suspense
+                      fallback={
+                        <div className="card loading-box">
+                          Loading doctor tools...
+                        </div>
+                      }
+                    >
+                      <DoctorPanel />
+                    </Suspense>
                   </ProtectedRoute>
                 }
               />

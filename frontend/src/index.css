@@ -421,3 +421,36 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+.doctor-panel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.small-text {
+  font-size: 0.85rem;
+}
+
+.btn-secondary {
+  background-color: #e5e7eb;
+  color: #1f2937;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #d1d5db;
+}
+
+.loading-box {
+  text-align: center;
+  color: #0f4c81;
+  font-weight: 600;
+}

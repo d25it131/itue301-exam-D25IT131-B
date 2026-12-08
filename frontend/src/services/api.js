@@ -65,3 +65,19 @@ export function cancelAppointment(appointmentIdentifier, token) {
     token,
   });
 }
+
+export function updateDoctor(doctorId, payload, token) {
+  return apiRequest(`/doctors/${doctorId}`, {
+    method: 'PATCH',
+    body: payload,
+    token,
+  });
+}
+
+export function updateAppointmentStatus(appointmentIdentifier, status, token) {
+  return apiRequest(`/appointments/${appointmentIdentifier}/status`, {
+    method: 'PATCH',
+    body: { status },
+    token,
+  });
+}

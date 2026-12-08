@@ -1,0 +1,45 @@
+const path = require('path');
+const dotenv = require('dotenv');
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('./config/db');
+const requestLogger = require('./middleware/requestLogger');
+const {
+  notFoundHandler,
+  globalErrorHandler,
+} = require('./middleware/errorHandler');
+
+dotenv.config({ path: path.join(__dirname, '.env') });
+
+const app = express();
+
+// Global middleware
+app.use(cors());
+app.use(express.json());
+app.use(requestLogger);
+
+// Health check endpoint
+app.get('/api/v1/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'MediSlot backend server is running',
+    database: 'medislot',
+  });
+});
+
+// Error handling middleware
+app.use(notFoundHandler);
+app.use(globalErrorHandler);
+
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`MediSlot server listening on port ${PORT}`);
+  });
+};
+
+startServer();
+
+module.exports = app;
